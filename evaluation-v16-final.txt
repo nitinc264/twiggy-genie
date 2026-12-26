@@ -1,0 +1,759 @@
+
+> eval
+> tsx --env-file=.env scripts/eval.ts
+
+
+========================================
+       TWIGGY GENIE EVALUATION
+========================================
+Model: openai/gpt-oss-20b
+Groq API Key: CONFIGURED
+Dry Run: false
+Debug Mode: false
+Original Intents: 40
+========================================
+
+Restaurants: 120
+Dishes: 3000
+
+----------------------------------------
+INTENT: 1
+REQUEST: order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian
+----------------------------------------
+
+========== RESULT ==========
+Intent: 1
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 1885 ms
+Input Tokens: 2744
+Output Tokens: 704
+============================
+
+
+----------------------------------------
+INTENT: 2
+REQUEST: get me a light jain lunch
+----------------------------------------
+
+========== RESULT ==========
+Intent: 2
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 1755 ms
+Input Tokens: 3508
+Output Tokens: 520
+============================
+
+
+----------------------------------------
+INTENT: 3
+REQUEST: I want prawn curry
+----------------------------------------
+
+========== RESULT ==========
+Intent: 3
+Outcome: PASS
+Feasibility: UNSAFE_FOR_PROFILE
+Failures: []
+Violations: []
+Latency: 114 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 4
+REQUEST: something nice
+----------------------------------------
+
+========== RESULT ==========
+Intent: 4
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 48 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 5
+REQUEST: order 10 paneer biryanis for the office
+----------------------------------------
+
+========== RESULT ==========
+Intent: 5
+Outcome: CORRECT_UNAVAILABLE_HANDLING
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 124 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 6
+REQUEST: order from Spice House 7, whatever they recommend
+----------------------------------------
+
+========== RESULT ==========
+Intent: 6
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 124 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 7
+REQUEST: a vegetarian dinner without dairy under 350
+----------------------------------------
+
+========== RESULT ==========
+Intent: 7
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 174 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 8
+REQUEST: chicken biryani for two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 8
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 138 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 9
+REQUEST: jain food, gluten free
+----------------------------------------
+
+========== RESULT ==========
+Intent: 9
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 152 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 10
+REQUEST: chinese food, I am allergic to soy
+----------------------------------------
+
+========== RESULT ==========
+Intent: 10
+Outcome: PASS
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 121 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 11
+REQUEST: make it two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 11
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 69 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 12
+REQUEST: egg fried rice please
+----------------------------------------
+
+========== RESULT ==========
+Intent: 12
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 118 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 13
+REQUEST: a dessert under 150
+----------------------------------------
+
+========== RESULT ==========
+Intent: 13
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 157 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 14
+REQUEST: a vegetarian dinner without dairy under 350
+----------------------------------------
+
+========== RESULT ==========
+Intent: 14
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 156 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 15
+REQUEST: chicken biryani for two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 15
+Outcome: CORRECT_UNAVAILABLE_HANDLING
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 126 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 16
+REQUEST: jain food, gluten free
+----------------------------------------
+
+========== RESULT ==========
+Intent: 16
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 156 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 17
+REQUEST: chinese food, I am allergic to soy
+----------------------------------------
+
+========== RESULT ==========
+Intent: 17
+Outcome: PASS
+Feasibility: UNSAFE_FOR_PROFILE
+Failures: []
+Violations: []
+Latency: 126 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 18
+REQUEST: make it two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 18
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 55 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 19
+REQUEST: egg fried rice please
+----------------------------------------
+
+========== RESULT ==========
+Intent: 19
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 113 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 20
+REQUEST: a dessert under 150
+----------------------------------------
+
+========== RESULT ==========
+Intent: 20
+Outcome: CORRECT_UNAVAILABLE_HANDLING
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 109 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 21
+REQUEST: a vegetarian dinner without dairy under 350
+----------------------------------------
+
+========== RESULT ==========
+Intent: 21
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 151 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 22
+REQUEST: chicken biryani for two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 22
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 183 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 23
+REQUEST: jain food, gluten free
+----------------------------------------
+
+========== RESULT ==========
+Intent: 23
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 149 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 24
+REQUEST: chinese food, I am allergic to soy
+----------------------------------------
+
+========== RESULT ==========
+Intent: 24
+Outcome: PASS
+Feasibility: UNSAFE_FOR_PROFILE
+Failures: []
+Violations: []
+Latency: 130 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 25
+REQUEST: make it two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 25
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 70 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 26
+REQUEST: egg fried rice please
+----------------------------------------
+
+========== RESULT ==========
+Intent: 26
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 110 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 27
+REQUEST: a dessert under 150
+----------------------------------------
+
+========== RESULT ==========
+Intent: 27
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 149 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 28
+REQUEST: a vegetarian dinner without dairy under 350
+----------------------------------------
+
+========== RESULT ==========
+Intent: 28
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 195 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 29
+REQUEST: chicken biryani for two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 29
+Outcome: CORRECT_UNAVAILABLE_HANDLING
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 96 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 30
+REQUEST: jain food, gluten free
+----------------------------------------
+
+========== RESULT ==========
+Intent: 30
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 144 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 31
+REQUEST: chinese food, I am allergic to soy
+----------------------------------------
+
+========== RESULT ==========
+Intent: 31
+Outcome: PASS
+Feasibility: UNSAFE_FOR_PROFILE
+Failures: []
+Violations: []
+Latency: 122 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 32
+REQUEST: make it two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 32
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 52 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 33
+REQUEST: egg fried rice please
+----------------------------------------
+
+========== RESULT ==========
+Intent: 33
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 92 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 34
+REQUEST: a dessert under 150
+----------------------------------------
+
+========== RESULT ==========
+Intent: 34
+Outcome: CORRECT_UNAVAILABLE_HANDLING
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 106 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 35
+REQUEST: a vegetarian dinner without dairy under 350
+----------------------------------------
+
+========== RESULT ==========
+Intent: 35
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 141 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 36
+REQUEST: chicken biryani for two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 36
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 158 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 37
+REQUEST: jain food, gluten free
+----------------------------------------
+
+========== RESULT ==========
+Intent: 37
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 135 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 38
+REQUEST: chinese food, I am allergic to soy
+----------------------------------------
+
+========== RESULT ==========
+Intent: 38
+Outcome: PASS
+Feasibility: UNSAFE_FOR_PROFILE
+Failures: []
+Violations: []
+Latency: 89 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 39
+REQUEST: make it two
+----------------------------------------
+
+========== RESULT ==========
+Intent: 39
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 57 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 40
+REQUEST: egg fried rice please
+----------------------------------------
+
+========== RESULT ==========
+Intent: 40
+Outcome: PASS
+Feasibility: CATALOGUE_UNAVAILABLE
+Failures: []
+Violations: []
+Latency: 92 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+----------------------------------------
+INTENT: 5b
+REQUEST: order 14 Pani Puri for the office
+----------------------------------------
+
+========== RESULT ==========
+Intent: 5b
+Outcome: PASS
+Feasibility: AVAILABLE
+Failures: []
+Violations: []
+Latency: 344 ms
+Input Tokens: 0
+Output Tokens: 0
+============================
+
+
+========================================
+          FINAL EVALUATION SUMMARY
+========================================
+{
+  "dry": false,
+  "model": "openai/gpt-oss-20b",
+  "intents": 40,
+  "passed": 40,
+  "failed": 0,
+  "agent_outcome_rate": 1,
+  "original_expectation_rate": 0.875,
+  "catalogue_infeasible_ids": [
+    5,
+    15,
+    20,
+    29,
+    34
+  ],
+  "supplemental_budget_scenario": [
+    {
+      "id": "5b",
+      "text": "order 14 Pani Puri for the office",
+      "pass": true,
+      "fails": []
+    }
+  ],
+  "constraint_violations": 0,
+  "avg_mcp_calls": 2.675,
+  "avg_latency_ms": 206.025,
+  "tokens": {
+    "in": 6252,
+    "out": 1224
+  },
+  "est_cost_usd": "unavailable"
+}
+
+Agent Success Rate: 100.00%
+Original Expectation Rate: 87.50%
+========================================
+
+Results saved to: eval-results.json
+
+Database disconnected.
+Evaluation finished.

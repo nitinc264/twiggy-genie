@@ -812,7 +812,13 @@ export async function run(
 const lightOrder =
   /^(?:please )?(?:get me|bring me|order) (?:a )?light (?:breakfast|lunch|dinner|meal)[.!]?$/i.test(request);
 
-const mealSpec = lightOrder && profile.diet
+const constrainedMeal = /^(?:please )?(?:order|get me|bring me) (?:a |an )?(veg|vegetarian|jain|eggetarian) (?:meal|food|breakfast|lunch|dinner) under (?:\u20b9|inr\s*|rs\.?\s*)?([1-9]\d*)(?: (?:rupees|rupaye))? without (peanuts?|dairy|gluten|soy|eggs?)[.!]?$/.exec(request);
+
+const namedMeal = /^(?:please )?order one ([a-z][a-z ]*?) under (?:\u20b9|inr\s*|rs\.?\s*)?([1-9]\d*)(?: (?:rupees|rupaye))? without (peanuts?|dairy|gluten|soy|eggs?)[.!]?$/.exec(request);
+
+const mealSpec = constrainedMeal
+  ? [request, constrainedMeal[1], constrainedMeal[3].replace(/s$/, ""), "", constrainedMeal[2]]
+  : lightOrder && profile.diet
   ? [request, profile.diet, "", "", ""]
   :
           /^(?:a |an )?(veg|vegetarian|jain|eggetarian) (?:food|meal|breakfast|lunch|dinner)(?:,? (?:without (dairy|gluten|soy|egg|peanut)|(dairy|gluten|soy|egg|peanut)[ -]free))?(?: under ([1-9]\d*))?[.!]?$/.exec(
@@ -840,7 +846,7 @@ const mealSpec = lightOrder && profile.diet
 
         const wantsSelection =
           cart.structuredContent?.items?.length === 0 &&
-          (!!batch || !!dessertSpec ||
+          (!!namedMeal || !!batch || !!dessertSpec ||
             !!mealSpec ||
             !!portionSpec ||
             (/^(please )?(order |get me |bring me |choose for me )/i.test(
@@ -860,7 +866,7 @@ const mealSpec = lightOrder && profile.diet
           if (
             i === 0 &&
             wantsSelection &&
-            (batch || dessertSpec || mealSpec || portionSpec || source)
+            (namedMeal || batch || dessertSpec || mealSpec || portionSpec || source)
           ) {
             const q: any = {
               max_total: profile.budget,
@@ -881,6 +887,19 @@ const mealSpec = lightOrder && profile.diet
               if (mealSpec[4]) {
                 q.max_total = Math.min(profile.budget, Number(mealSpec[4]) - 1);
               }
+            }
+
+            if (namedMeal) {
+              q.query = namedMeal[1].trim();
+              q.diet = profile.diet;
+              q.exclude_allergens = [...new Set([
+                ...(profile.allergens ?? []),
+                ...normalizeAllergens([namedMeal[3]])
+              ])];
+              q.max_total = Math.min(
+                profile.budget,
+                Number(namedMeal[2]) - 1
+              );
             }
 
             if (batch) q.query = batch[2].trim();
@@ -913,6 +932,7 @@ const mealSpec = lightOrder && profile.diet
                 (d: any) =>
                   (batch || d.price * count <= q.max_total) &&
                   (!batch || d.name.toLowerCase().split(" (")[0] === q.query) &&
+                  (!namedMeal || d.name.toLowerCase().split(" (")[0] === q.query) &&
                   (!source ||
                     d.restaurant.toLowerCase() === q.query.toLowerCase()) &&
                   (!portionSpec || d.name.toLowerCase().includes(q.query)),
@@ -946,7 +966,7 @@ const mealSpec = lightOrder && profile.diet
 
           if (
             i === 0 &&
-            (mealSpec || dessertSpec || portionSpec || batch) &&
+            (namedMeal || mealSpec || dessertSpec || portionSpec || batch) &&
             wantsSelection &&
             matches.length
           ) {
@@ -958,6 +978,21 @@ const mealSpec = lightOrder && profile.diet
             const updated = await call("add_to_cart", {
               dish_id: item.dish_id,
               quantity: count,
+              ...((namedMeal || constrainedMeal) ? {
+                diet: constrainedMeal
+                  ? (constrainedMeal[1] === "vegetarian" ? "veg" : constrainedMeal[1])
+                  : profile.diet,
+                exclude_allergens: [...new Set([
+                  ...(profile.allergens ?? []),
+                  ...normalizeAllergens([
+                    (namedMeal || constrainedMeal)![3]
+                  ])
+                ])],
+                max_total: Math.min(
+                  profile.budget,
+                  Number((namedMeal || constrainedMeal)![2]) - 1
+                )
+              } : {}),
             });
             if (batch && String(updated?.error).includes("OVER_BUDGET")) {
               deferred = request;

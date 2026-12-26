@@ -52,6 +52,103 @@ await t.test('quantity, budget and cuisine regression checks', async t => {
     assert.equal(changed.find(e=>e.e==='preview').d.total,272);
     assert.equal(await guest.orders(),0);
   });
+
+  await t.test('V16: constrained voice requests after previous orders', async () => {
+    const guest = await user({
+      city: 'Pune',
+      diet: 'veg',
+      allergens: ['peanut'],
+      budget: 500
+    });
+
+    const initial = await guest.send(
+      'Order one Pav Bhaji under \u20b9300 without peanuts.'
+    );
+
+    assert.ok(initial.some(e => e.e === 'preview'));
+    assert.equal(await guest.orders(), 0);
+
+    await guest.send('yes');
+    assert.equal(await guest.orders(), 1);
+
+    const events = await guest.send(
+      'Order a vegetarian meal under \u20b9300 without peanuts.'
+    );
+
+    const calls = events
+      .filter(e => e.e === 'tool_call')
+      .map(e => e.d.name);
+
+    assert.deepEqual(calls, [
+      'view_cart',
+      'search_restaurants',
+      'add_to_cart',
+      'preview_order'
+    ]);
+
+    const search = events.find(
+      e => e.e === 'tool_call' &&
+      e.d.name === 'search_restaurants'
+    ).d.args;
+
+    assert.equal(search.diet, 'veg');
+    assert.equal(search.max_total, 299);
+    assert.ok(search.exclude_allergens.includes('peanut'));
+
+    const preview = events.find(e => e.e === 'preview')?.d;
+
+    assert.ok(preview?.confirmation_id);
+    assert.equal(preview.items.length, 1);
+    assert.equal(preview.items[0].quantity, 1);
+    assert.ok(preview.total > 0 && preview.total < 300);
+
+    assert.equal(await guest.orders(), 1);
+  });
+
+  await t.test('V16: named voice request uses a verified dish', async () => {
+    const guest = await user({
+      city: 'Pune',
+      diet: 'veg',
+      allergens: ['peanut'],
+      budget: 500
+    });
+
+    const events = await guest.send(
+      'Order one Pav Bhaji under \u20b9300 without peanuts.'
+    );
+
+    const calls = events
+      .filter(e => e.e === 'tool_call')
+      .map(e => e.d.name);
+
+    assert.deepEqual(calls, [
+      'view_cart',
+      'search_restaurants',
+      'add_to_cart',
+      'preview_order'
+    ]);
+
+    const search = events.find(
+      e => e.e === 'tool_call' &&
+      e.d.name === 'search_restaurants'
+    ).d.args;
+
+    assert.equal(search.query, 'pav bhaji');
+    assert.equal(search.diet, 'veg');
+    assert.equal(search.max_total, 299);
+    assert.ok(search.exclude_allergens.includes('peanut'));
+
+    const preview = events.find(e => e.e === 'preview')?.d;
+
+    assert.ok(preview?.confirmation_id);
+    assert.equal(preview.items.length, 1);
+    assert.match(preview.items[0].name, /^Pav Bhaji/i);
+    assert.equal(preview.items[0].quantity, 1);
+    assert.ok(preview.total > 0 && preview.total < 300);
+
+    assert.equal(await guest.orders(), 0);
+  });
+
   const a=await user({city:'Hyderabad',diet:'nonveg'});
   const events=await a.send('chicken biryani for two');
   const preview=events.find(e=>e.e==='preview').d;
