@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated builds and caches
+dist/
+build/
+coverage/
+.vite/
+.vercel/
+*.tsbuildinfo
+
+# Development backups
+backup-*/
+frontend-backup-*/
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*.zip
+agent-current.txt
+
+# Historical evaluation directories
+/evaluation-baseline/
+/evaluation-v11-final/
+/evaluation-v11-targeted/
+/evaluation-v12-targeted/
+
+# Evaluation debug and historical results
+/eval-debug*.json
+/eval-results-backup-*.json
+/eval-results-partial*.json
+/eval-results-v*.json
+!/eval-results-v15-final.json
+
+# Evaluation logs
+/evaluation-*.txt
+!/evaluation-v15-final.txt
+
+# Runtime logs
+*.log
+npm-debug.log*
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
