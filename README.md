@@ -6,6 +6,29 @@ Twiggy Genie enables users and external AI assistants to discover restaurants, f
 
 The platform combines deterministic intent handling with LLM tool calling, while enforcing dietary, allergen, budget, delivery and confirmation constraints in backend code.
 
+## Live deployment
+
+| Resource | URL |
+|---|---|
+| Live application | https://twiggy-genie-bay-iota.vercel.app |
+| Backend API | https://twiggy-genie-nxgm.onrender.com |
+| Health endpoint | https://twiggy-genie-nxgm.onrender.com/health |
+| MCP endpoint | https://twiggy-genie-nxgm.onrender.com/mcp |
+| GitHub repository | https://github.com/nitinc264/twiggy-genie |
+
+Verified application release: V16 (commit 7c29869).
+
+The frontend is hosted on Vercel, the backend on Render,
+and the database on MongoDB Atlas.
+
+The Render free instance may require 50 seconds or more
+to wake after inactivity. Please allow the initial request
+to complete.
+
+Users can register a fresh account for isolated testing.
+External MCP evaluators can obtain a fresh token through
+POST /api/eval/token.
+
 ## Highlights
 
 - 120 restaurants and 3,000 dishes across six cities.
@@ -29,7 +52,7 @@ The platform combines deterministic intent handling with LLM tool calling, while
 | Voice | Sarvam AI STT and TTS |
 | Authentication | JWT, bcrypt |
 | Validation | Zod |
-| Deployment targets | Render, MongoDB Atlas, Vercel |
+| Deployment | Render, MongoDB Atlas, Vercel |
 
 See ARCHITECTURE.md for the system design and AI_USAGE_LOG.md for AI-assisted development disclosures.
 
@@ -44,7 +67,7 @@ The web agent keeps order placement outside the model's available tools. An exte
 Allergen filtering uses catalogue metadata and cannot guarantee absence of kitchen cross-contact.
 
 ## MCP setup
-1. Get a token: `POST /api/eval/token` (see above) or log in via `POST /api/login`.
+1. Get a token: `POST /api/eval/token` (see Evaluator token below) or log in via `POST /api/login`.
 2. MCP Inspector: `npx @modelcontextprotocol/inspector`, transport Streamable HTTP, URL `<host>/mcp`, header `Authorization: Bearer <token>`.
 3. Claude Desktop or Cursor: add a remote server with that URL and header. Human approval before `place_order` is up to the client; the server only enforces the confirmation id.
 
@@ -53,11 +76,11 @@ Allergen filtering uses catalogue metadata and cannot guarantee absence of kitch
 Demo login (created by `npm run seed`): `demo@twiggy.test` / `Demo@12345` (veg, peanut allergy, Pune, ₹500). Change or remove it on a public deployment.
 
 ## Deploy
-Render: connect the repo (`render.yaml`), set `MONGODB_URI` (Atlas), `GROQ_*`, `WEB_ORIGIN`, then run `npm run seed` once with the Atlas URI. Vercel: root `web`, env `VITE_API_URL=<Render URL>`. Neither deployment has been done or verified. Keep both live until 31 Jan 2027.
+Render: connect the repo (`render.yaml`), set `MONGODB_URI` (Atlas), `GROQ_*`, `WEB_ORIGIN`, then run `npm run seed` once with the Atlas URI. Vercel: root `web`, env `VITE_API_URL=<Render URL>`. Both deployments are live. Backend health, CORS, authentication, ordering, voice interaction and external MCP connectivity have been verified. Keep both live until 31 Jan 2027.
 
 ## Evaluation (M6)
 
-### Final benchmark - V15 (26 December 2026)
+### Final benchmark - V16 (26 December 2026)
 
 The evaluation was executed against the actual agent, MCP server and seeded catalogue, with dry-run mode disabled.
 
@@ -69,10 +92,10 @@ The evaluation was executed against the actual agent, MCP server and seeded cata
 | Constraint violations | 0 |
 | Supplemental budget scenario 5b | Passed |
 | Average MCP calls | 2.675 |
-| Average execution latency | 156.6 ms |
-| Input tokens | 6,243 |
-| Output tokens | 1,129 |
-| Total tokens | 7,372 |
+| Average execution latency | 206.025 ms |
+| Input tokens | 6,252 |
+| Output tokens | 1,224 |
+| Total tokens | 7,476 |
 | Monetary cost | Unavailable |
 | Configured model | openai/gpt-oss-20b |
 
@@ -85,12 +108,24 @@ The 100% outcome rate includes correct handling of five catalogue-infeasible req
 | V12 | 38/40 | 2146.825 ms | 20,583 |
 | V13 | 40/40 | 268.15 ms | 7,810 |
 | V15 | 40/40 | 156.6 ms | 7,372 |
+| V16 | 40/40 | 206.025 ms | 7,476 |
 
 V15 reduced measured average execution latency by approximately 92.7% and token usage by 64.2% compared with V12.
 
-These are benchmark-specific measurements of the hybrid agent, not standalone LLM or voice latency. In V15, 38 of 40 original intents used zero model tokens. The benchmark contains repeated intent patterns across cities and does not establish unrestricted generalisation.
+These are benchmark-specific measurements of the hybrid agent, not standalone LLM or voice latency. In V16, 38 of 40 original intents used zero model tokens. The benchmark contains repeated intent patterns across cities and does not establish unrestricted generalisation.
 
-An intermediate V14 run scored 39/40 because of a provider rate-limit failure. V15 passed after the rate-limit window cleared. Provider availability remains an operational dependency.
+An intermediate V14 run scored 39/40 because of a provider rate-limit failure. V15 passed after the rate-limit window cleared. V16's first evaluation attempt also scored 39/40 due to
+a Groq HTTP 429 rate-limit error. After waiting for the
+rate-limit window to clear, the second attempt achieved
+40/40 with zero constraint violations.
+
+V16 prioritises voice ordering correctness and regression
+coverage rather than further latency optimisation.
+Provider availability remains an operational dependency.
+
+Final V16 evidence:
+- [Evaluation results](eval-results-v16-final.json)
+- [Execution log](evaluation-v16-final.txt)
 
 ### Evaluation methodology
 
@@ -121,23 +156,24 @@ Reproduction: run `npm run seed` followed by `npm run eval` against a disposable
 |---|---|
 | M1 - Authentication and profiles | Implemented; integration tested |
 | M2 - Commerce API and order lifecycle | Implemented and tested |
-| M3 - Authenticated MCP server | All eight tools externally exercised |
+| M3 - Authenticated MCP server | All eight tools tested locally; production discovery, search and menu verified |
 | M4 - Conversational ordering agent | Implemented and tested |
 | M5 - Safety guardrails | Implemented and tested |
-| M6 - Evaluation harness | Final V15 benchmark completed |
+| M6 - Evaluation harness | Final V16 benchmark completed |
 | G1 - Streaming chat and tool trace | Manually verified |
 | G2 - Preference memory | Manually verified |
 | G3 - Live order tracking in chat | Manually verified |
-| Voice input and output | English and Hinglish manually tested |
+| Voice input and output | English and Hinglish tested locally; English voice regression scenarios verified in production |
 | Meal-period suggestions | Prompt-level implementation |
 | Group orders | Not implemented |
 | Weather-aware suggestions | Not implemented |
-| Public deployment | Pending verification |
+| Public deployment | Live; production application and MCP smoke tests passed |
 
 ## Automated testing
 
 - 17 unit tests passed.
-- 15 database integration tests passed.
+- 17 database integration tests passed.
+- Total: 34/34 automated tests passed.
 - TypeScript type checking passed.
 - Frontend production build passed.
 
@@ -145,7 +181,7 @@ Run database tests against a disposable replica-set database. They create test u
 
 ## External MCP verification
 
-Tested independently using MCP Inspector over authenticated Streamable HTTP.
+Tested independently using MCP Inspector over authenticated Streamable HTTP. The complete eight-tool lifecycle below was exercised against the local backend.
 
 | Tool | Observed result |
 |---|---|
@@ -158,11 +194,44 @@ Tested independently using MCP Inspector over authenticated Streamable HTTP.
 | track_order | Correct order status returned |
 | cancel_order | Order successfully cancelled |
 
-All eight tools were exercised successfully. An unauthenticated request was also rejected.
+All eight tools were exercised successfully locally.
+An unauthenticated local request was also rejected.
+
+### Production MCP smoke testing
+
+- Fresh evaluation token generation: passed.
+- Authenticated Streamable HTTP initialization: passed.
+- Discovery of all eight MCP tools: passed.
+- search_restaurants: 20/20 returned dishes satisfied
+  the requested diet, listed allergen, budget, ETA and spice filters.
+- get_menu: open restaurant with eight eligible vegetarian dishes.
+
+The complete eight-tool lifecycle was not repeated through
+the external Inspector in production. Production ordering,
+confirmation, safety and delivery tracking were verified
+through the deployed web application.
 
 ## Manual application testing
 
 Verified conversational ordering, quantity changes, budget rejection, dish replacement, less-spicy swaps, clarification, profile restrictions, contextual alternatives, prompt-injection resistance, preference recommendations, simulated delivery updates and voice input/output.
+
+### V16 voice regression verification
+
+Two previously failing production voice requests were fixed:
+
+1. Order a vegetarian meal under INR 300 without peanuts.
+2. Order one Pav Bhaji under INR 300 without peanuts.
+
+Both scenarios passed locally and in production. The second
+request was tested in the same conversation after confirming
+the first order.
+
+The agent performed fresh catalogue searches, preserved
+dietary and allergen constraints, applied a strict INR 299
+maximum, selected the requested dish and generated an order
+preview without automatically placing the second order.
+
+Speech transcription and audio replay were manually verified.
 
 ## Known limitations
 
@@ -178,7 +247,7 @@ Verified conversational ordering, quantity changes, budget rejection, dish repla
 - Delivery is simulated, not connected to real restaurants or payments.
 - In-memory chat concurrency protection assumes a single backend instance.
 - External MCP clients are responsible for obtaining human approval.
-- Public deployment remains unverified.
+- Render free-tier cold starts may delay initial requests by 50 seconds or more.
 
 ## Run locally
 
@@ -187,7 +256,7 @@ Use Node.js 22 and a MongoDB replica set or Atlas database.
 ### Backend (PowerShell)
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 # Configure .env before proceeding
 npm ci
 npm run seed
@@ -232,6 +301,13 @@ $result = Invoke-RestMethod -Uri "http://localhost:3000/api/eval/token" -Method 
 ```
 
 Use the copied value as the Authorization header in MCP Inspector.
+
+For production evaluation, replace http://localhost:3000
+with https://twiggy-genie-nxgm.onrender.com in the token
+request and connect to the production /mcp endpoint.
+
+Use fresh evaluation accounts to avoid shared cart state.
+Do not expose generated authentication tokens.
 
 ### Supporting documentation
 

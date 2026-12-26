@@ -28,6 +28,10 @@ AI-generated outputs were reviewed, integrated, refined and tested as part of th
 - Conducted hands-on frontend, voice and external MCP testing.
 - Executed and analysed multiple evaluation iterations.
 - Validated the final implementation using automated tests and real application interactions.
+- Configured and deployed the application using GitHub, Render, Vercel and MongoDB Atlas.
+- Configured production database access, environment variables and frontend CORS settings.
+- Identified production voice ordering failures and worked through targeted fixes using source inspection, tool traces and regression testing.
+- Personally executed production application tests and authenticated external MCP smoke tests.
 
 ## Development workflow
 
@@ -123,18 +127,68 @@ After the provider rate-limit window cleared, V15 completed with 40/40 agent out
 
 This was an operational recovery, not proof that rate-limit failures have been eliminated.
 
+### Failure 7 - Production voice ordering and stale dish selection
+
+Production voice testing revealed that two spoken ordering
+requests failed to generate the expected cart and preview:
+
+- Order a vegetarian meal under INR 300 without peanuts.
+- Order one Pav Bhaji under INR 300 without peanuts.
+
+Speech transcription succeeded, but the agent failed to
+complete the expected ordering workflow.
+
+I investigated the issue using actual application behaviour,
+tool traces and source inspection, with AI-assisted debugging
+and implementation suggestions.
+
+The investigation identified gaps in deterministic handling
+of ordering prefixes, currency symbols, trailing allergen
+restrictions and named-dish requests. Reuse of stale dish
+selections was identified as a likely contributing risk.
+
+V16 introduced targeted intent-handling improvements,
+fresh catalogue searches and regression tests while retaining
+the existing backend safety mechanisms.
+
+Both scenarios were subsequently verified locally and in
+production, including audio playback, correct cart contents
+and explicit order confirmation.
+
+### Failure 8 - V16 evaluation rate limiting
+
+The first V16 evaluation attempt scored 39/40 because one
+request encountered a Groq HTTP 429 rate-limit error.
+
+After the rate-limit window cleared, the evaluation was
+repeated and achieved 40/40 agent outcomes with zero
+constraint violations.
+
+The unsuccessful attempt was retained locally for reference.
+The successful final evaluation results and execution log
+were included in the public repository.
+
+This recovery does not eliminate the underlying provider
+rate-limit dependency.
+
 ## Human verification and final evidence
 
 - 17 unit tests passed.
-- 15 database integration tests passed.
+- 17 database integration tests passed.
+- Total: 34/34 automated tests passed.
 - TypeScript type checking passed.
 - Frontend production build passed.
-- All eight MCP tools were exercised through MCP Inspector.
+- All eight MCP tools were exercised locally through MCP Inspector.
+- Production MCP authentication, discovery of all eight tools, search and menu execution were verified.
 - Invalid confirmation and ETA violations were correctly rejected.
 - Browser ordering, replacement, preference memory and tracking were tested.
 - English and Hinglish voice input and audio playback were tested.
-- Final V15 evaluation: 40/40 agent outcomes, 35/40 strict original expectations.
+- Final V16 evaluation: 40/40 agent outcomes, 35/40 strict original expectations.
 - Zero evaluation constraint violations.
+- Supplemental budget and second-confirmation scenario passed.
+- Both V16 voice regression scenarios passed locally and in production.
+- Production registration, login, profile persistence, ordering, confirmation and live tracking were verified.
+- Public application release V16 (commit 7c29869) was deployed and tested.
 
 ## Disclosure and limitations
 
@@ -142,6 +196,18 @@ AI-assisted coding, debugging and documentation accelerated development. I remai
 
 The final benchmark includes deterministic execution paths and catalogue-infeasible requests. It should not be interpreted as unrestricted LLM accuracy.
 
-Public deployment remains pending verification.
+The application is publicly deployed and has undergone
+production verification.
+
+- Frontend: https://twiggy-genie-bay-iota.vercel.app
+- Backend: https://twiggy-genie-nxgm.onrender.com
+- Repository: https://github.com/nitinc264/twiggy-genie
+
+Production external MCP testing was limited to authentication,
+tool discovery, search and menu execution. The full eight-tool
+lifecycle was tested locally.
+
+Provider rate limits, free-tier cold starts and limited
+deterministic language coverage remain known limitations.
 
 See README.md, ARCHITECTURE.md, PROGRESS.md and eval-results.json for supporting details.
